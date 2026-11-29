@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Toc-To</title>
+    <style>
+        * {
+            margin: 0%;
+            padding: 0%;
+            box-sizing: border-box;
+        }
+
+        div {
+            margin: auto;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+        }
+
+        .box {
+            justify-content: center;
+            min-height: 250px;
+            width: 250px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+        }
+
+        .box1 {
+            height: 80px;
+            background: hsla(259, 37%, 22%, 0.208);
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.15);
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+
+        }
+
+        h1 {
+            color: #00E5FF;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.6),
+                0 0 25px hsla(288, 100%, 50%, 0.048);
+            letter-spacing: 2px;
+            text-align: center;
+            margin-top: 10px;
+            padding-bottom: 10px;
+        }
+
+        h2{
+            text-align: center;
+            color: white;
+            padding-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <h1>Tic-Toc-To</h1>
+        <h2 id="win"></h2>
+        <div class="box">
+            <button class="box1"></button>
+            <button class="box1"></button>
+            <button class="box1"></button>
+            <button class="box1"></button>
+            <button class="box1"></button>
+            <button class="box1"></button>
+            <button class="box1"></button>
+            <button class="box1"></button>
+            <button class="box1"></button>
+
+        </div>
+    </div>
+    <script>
+        const button = document.querySelectorAll('button');
+        const win = document.getElementById('win')
+        const ampty = ["", "", "", "", "", "", "", "", ""];
+
+        const match = [
+            [1, 2, 3],
+            [4, 5, 6],
+            [7, 8, 9],
+            [1, 4, 7],
+            [2, 5, 8],
+            [3, 6, 9],
+            [1, 5, 9],
+            [3, 5, 7]
+        ];
+        console.log(button);
+
+        let value = "X";
+        let ind = 0;
+        let result = false;
+
+        // let [a, b, c] = match;
+        button.forEach((cell, index) => {
+
+            cell.addEventListener('click', (e) => {
+                // for(let combination of match) {
+                // console.log(combination[index]--);
+                if (result) {
+                    return
+                }
+                if (ampty[index] !== "") {
+                    console.log("click");
+                    return
+                }
+
+                cell.innerText = value;
+                ampty[index] = value
+
+                // }
+                for (let combination of match) {
+                    let a = ampty[combination[0] - 1];
+                    let b = ampty[combination[1] - 1];
+                    let c = ampty[combination[2] - 1];
+
+                    if (a !== "" && a === b && b === c) {
+                        result = true
+                        win.innerHTML = a + "🎉Winner🎊"
+                        return
+
+                    }
+                }
+                value = value === "X" ? "O" : "X"
+
+            });
+        });
+    </script>
+</body>
+
+</html>
